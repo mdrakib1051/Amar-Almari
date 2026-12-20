@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amar Almari</title>
+<meta name="description" content="Your personal file storage. Sign in with Google, keep documents, photos and PDFs in folders, search and download them anywhere.">
+<meta name="theme-color" content="#d3efdd">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b><span class="a">আমার</span> <span class="b">আলমারি</span></b><small data-i="tagline"></small></div>
+    <label class="search" id="searchbox" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" data-ph="search" aria-label="Search"></label>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="l-en" aria-pressed="true">EN</button><button type="button" id="l-bn" aria-pressed="false">বাং</button>
+    </div>
+  </header>
+
+  <section class="card login" id="login" hidden>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <rect class="cab-body" x="22" y="10" width="76" height="94" rx="12"/>
+      <path class="cab-line" d="M60 12v90"/>
+      <path class="cab-line" d="M34 40q8-10 16 0M70 40q8-10 16 0"/>
+      <circle class="cab-dot" cx="52" cy="66" r="4.5"/><circle class="cab-dot" cx="68" cy="66" r="4.5"/>
+      <path class="cab-line" d="M34 104v8M86 104v8"/>
+    </svg>
+    <h1 data-i="loginTitle"></h1>
+    <p data-i="loginSub"></p>
+    <button class="btn primary" type="button" id="signin"><span data-i="signIn"></span></button>
+    <p class="warn" id="cfgwarn" data-i="setupMissing" hidden></p>
+  </section>
+
+  <div class="app" id="app" hidden>
+    <aside class="rail card" aria-label="Folders">
+      <nav class="nav" id="nav-main"></nav>
+      <div>
+        <div class="foldhead"><h3 data-i="folders"></h3><button class="iconbtn" type="button" id="addfolder" aria-label="New folder"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <nav class="nav" id="nav-folders"></nav>
+      </div>
+    </aside>
+    <aside class="foot card">
+      <div id="meterbox">
+        <div class="meter" role="img" aria-label="Storage"><i id="meterfill" style="width:0"></i></div>
+        <p class="meter-t" id="metertext"></p>
+      </div>
+      <div id="acct"></div>
+    </aside>
+
+    <main id="main">
+      <section class="drop" id="drop">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect class="cab-body" x="22" y="10" width="76" height="94" rx="12"/>
+          <path class="cab-line" d="M60 12v90"/>
+          <path class="cab-line" d="M34 40q8-10 16 0M70 40q8-10 16 0"/>
+          <circle class="cab-dot" cx="52" cy="66" r="4.5"/><circle class="cab-dot" cx="68" cy="66" r="4.5"/>
+          <path class="cab-line" d="M34 104v8M86 104v8"/>
+        </svg>
+        <div class="txt"><h2 data-i="dropTitle"></h2><p data-i="dropSub"></p></div>
+        <button class="btn primary" type="button" id="pick"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span data-i="choose"></span></button>
+        <input id="file" type="file" multiple hidden>
+      </section>
+      <div class="tray" id="tray" aria-live="polite"></div>
+
+      <div class="head">
+        <h1 id="vt"></h1><span class="cnt" id="vc"></span>
+        <div class="acts" id="vacts"></div>
+      </div>
+      <div class="ctrl">
+        <div class="chips" role="group" aria-label="Filter">
+          <button class="chip" type="button" data-f="all" data-i="fAll"></button>
+          <button class="chip" type="button" data-f="img" data-i="fImg"></button>
+          <button class="chip" type="button" data-f="pdf" data-i="fPdf"></button>
+          <button class="chip" type="button" data-f="doc" data-i="fDoc"></button>
+          <button class="chip" type="button" data-f="other" data-i="fOther"></button>
+        </div>
+        <select class="sel" id="sort" aria-label="Sort">
+          <option value="new" data-i="sNew"></option><option value="old" data-i="sOld"></option>
+          <option value="name" data-i="sName"></option><option value="size" data-i="sSize"></option>
+        </select>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" id="m-grid" aria-pressed="true" aria-label="Grid"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+          <button type="button" id="m-list" aria-pressed="false" aria-label="List"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+        </div>
+      </div>
+      <div class="shelf grid" id="shelf"></div>
+    </main>
+  </div>
+</div>
+
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
